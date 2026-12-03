@@ -1,6 +1,6 @@
 # Dynamic Portfolio Optimization with Inverse Covariance Clustering
 
-Replication of selected experiments from **"Dynamic Portfolio Optimization with
+Replication of six experiments from **"Dynamic Portfolio Optimization with
 Inverse Covariance Clustering"** (ICC-PO).
 
 This repository implements the paper's Inverse Covariance Clustering (ICC)
@@ -20,8 +20,9 @@ and HS300 equity universes.
   experiment).
 - `data/data_loader.py` — market data loading through the QuantX Dataloader
   REST API (OHLCV bars) and Massive REST (reference universe).
-- `exp/` — one script per experiment (`exp1` .. `exp6`), each calling the
-  shared `src/` pipeline.
+- `exp/` — intended location for one script per experiment (`exp1` .. `exp6`),
+  each calling the shared `src/` pipeline; these scripts were not completed
+  (see `results/RESULTS.md`, "Not reproduced").
 - `tests/` — unit tests (synthetic fixtures) and market-data integration
   tests (`@pytest.mark.market_data`, skipped without API keys).
 - `results/` — aggregate metrics tables (`.csv`) and static plots (`.png`)
@@ -45,25 +46,18 @@ python -m pytest                        # also runs market-data integration test
 
 ## Running the experiments
 
-Each experiment can be run at a reduced configuration (default, fits the
-replication's available compute time) or at the paper's full configuration
-with `--full`:
+The shared library (`src/`) implements the full ICC-PO pipeline — ICC
+temporal clustering with the Normal and Student-t gain functions, TMFG-LoGo
+sparse-precision estimation, SLS and CLA minimum-variance portfolio
+construction, random train/test re-sampling, and resampling aggregation —
+and is exercised by the unit tests in `tests/`:
 
 ```bash
-python -m exp.exp1            # Training duration sensitivity
-python -m exp.exp2            # Core NASDAQ top-100, Student-t ICC gain
-python -m exp.exp3            # Core NASDAQ top-100, Normal ICC gain
-python -m exp.exp4            # Off-sample log-likelihood persistence
-python -m exp.exp5            # Multi-market robustness, Student-t
-python -m exp.exp6            # Multi-market robustness, Normal
-python -m exp.exp1 --full     # paper's full 100-resampling configuration
+python -m pytest -m "not market_data"
 ```
 
-Or run everything:
-
-```bash
-./reproduce.sh
-```
-
-See `results/RESULTS.md` for the paper comparison, deviations, and items not
-reproduced.
+The six `exp.exp1` .. `exp.exp6` entry points that would call this shared
+pipeline to reproduce Tables/Figures of Sec. 4 of the paper, and the
+corresponding `results/RESULTS.md` paper comparison, were not completed
+before the replication's time limit; see `results/RESULTS.md` for what was
+verified and what remains to be run.

@@ -2,13 +2,13 @@
 
 The paper's optimal portfolio is the global minimum-variance, no-short-sale
 portfolio: minimize w' Sigma w subject to sum(w) = 1, 0 <= w_i <= 1. Two
-solvers are used, as stated in the experiment implementation notes:
+solvers are used, named in the paper's Sec. 3.3 and Sec. 4:
   - SLS: scipy.optimize.minimize(method="SLSQP") on the quadratic objective.
   - CLA: the Critical Line Algorithm (Markowitz), via the pyportfolioopt
     library (PyPortfolioOpt CLA.min_volatility), used here in place of the
-    unavailable "portfoliolab" package named in the paper's implementation
-    notes, since both implement the same Critical Line Algorithm for the
-    minimum-variance frontier (Bailey & Lopez de Prado).
+    unavailable "portfoliolab" package named in the paper, since both
+    implement the same Critical Line Algorithm for the minimum-variance
+    frontier (Bailey & Lopez de Prado).
 """
 from __future__ import annotations
 

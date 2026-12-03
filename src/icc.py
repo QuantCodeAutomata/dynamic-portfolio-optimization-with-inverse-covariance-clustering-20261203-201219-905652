@@ -6,8 +6,8 @@ each day to the cluster of largest *penalized* gain, Eq. 5, where the
 unpenalized gain is either the multivariate Normal log-likelihood gain
 (Eq. 2-3) or the multivariate Student-t log-likelihood gain (Eq. 3-4).
 
-Custom implementation: Context7 was checked for hmmlearn (Gaussian/HMM
-clustering) and no library implements this specific penalized point-clustering
+Custom implementation: no standard clustering library (e.g. hmmlearn's
+Gaussian/HMM clustering) implements this specific penalized point-clustering
 assignment rule (Eq. 5) with a Student-t gain and a cluster-persistence-tuned
 switching penalty; it is implemented here from the paper's equations.
 """

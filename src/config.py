@@ -47,44 +47,44 @@ SLSQP_MAXITER = 500  # scipy SLSQP iteration cap; not specified in the paper
 # ---------------------------------------------------------------------------
 # Experiment 1: Training Duration Sensitivity Analysis
 # ---------------------------------------------------------------------------
-EXP1_TRAIN_YEARS_GRID = [0.5, 1, 2, 3, 4]  # training durations L tested, experiment description
-EXP1_TEST_DAYS = 30  # fixed 30-day test period, experiment description
-EXP1_N_RESAMPLES_PAPER = 100  # paper value: 100 random re-samplings per L, experiment description
+EXP1_TRAIN_YEARS_GRID = [0.5, 1, 2, 3, 4]  # training durations L tested, paper Sec. 4
+EXP1_TEST_DAYS = 30  # fixed 30-day test period, paper Sec. 4
+EXP1_N_RESAMPLES_PAPER = 100  # paper value: 100 random re-samplings per L, paper Sec. 4
 EXP1_N_RESAMPLES_RUN = 20  # executed value, reduced to fit the available compute time;
 # run with --full to use EXP1_N_RESAMPLES_PAPER
-EXP1_UNIVERSE_SIZE = 100  # NASDAQ top-100 market-cap constituents, experiment description
+EXP1_UNIVERSE_SIZE = 100  # NASDAQ top-100 market-cap constituents, paper Sec. 4
 
 # ---------------------------------------------------------------------------
 # Experiment 2 / 3: core NASDAQ top-100, 30-day horizon (Sec. 4, Table 1)
 # ---------------------------------------------------------------------------
-CORE_TRAIN_YEARS = 1  # 1-year training period, experiment description
-CORE_TEST_DAYS = 30  # 30-day test period, experiment description
-CORE_N_RESAMPLES_PAPER = 100  # paper value, experiment description
+CORE_TRAIN_YEARS = 1  # 1-year training period, paper Sec. 4
+CORE_TEST_DAYS = 30  # 30-day test period, paper Sec. 4
+CORE_N_RESAMPLES_PAPER = 100  # paper value, paper Sec. 4
 CORE_N_RESAMPLES_RUN = 20  # executed value, reduced to fit the available compute time;
 # run with --full to use CORE_N_RESAMPLES_PAPER
-CORE_UNIVERSE_SIZE = 100  # NASDAQ top-100 market-cap constituents, experiment description
-CORE_PERCENTILES = (5, 95)  # reported percentile pair, experiment description
+CORE_UNIVERSE_SIZE = 100  # NASDAQ top-100 market-cap constituents, paper Sec. 4
+CORE_PERCENTILES = (5, 95)  # reported percentile pair, paper Sec. 4
 
 # ---------------------------------------------------------------------------
 # Experiment 4: off-sample log-likelihood persistence (Sec. 4, p.8)
 # ---------------------------------------------------------------------------
-EXP4_N_RESAMPLES_PAPER = 100  # paper value, experiment description
+EXP4_N_RESAMPLES_PAPER = 100  # paper value, paper Sec. 4
 EXP4_N_RESAMPLES_RUN = 20  # executed value, reduced to fit the available compute time;
 # run with --full to use EXP4_N_RESAMPLES_PAPER
-EXP4_TEST_DAYS = 30  # 30-day investment horizon, experiment description
+EXP4_TEST_DAYS = 30  # 30-day investment horizon, paper Sec. 4
 
 # ---------------------------------------------------------------------------
 # Experiment 5 / 6: multi-market robustness with random stock selection
 # ---------------------------------------------------------------------------
-MULTI_MARKET_HORIZONS = [10, 20, 30, 100]  # investment horizons H, experiment description
-MULTI_MARKET_TRAIN_YEARS = 1  # 1-year training period, experiment description
-MULTI_MARKET_N_RESAMPLES_PAPER = 100  # paper value, experiment description
+MULTI_MARKET_HORIZONS = [10, 20, 30, 100]  # investment horizons H, paper Sec. 4
+MULTI_MARKET_TRAIN_YEARS = 1  # 1-year training period, paper Sec. 4
+MULTI_MARKET_N_RESAMPLES_PAPER = 100  # paper value, paper Sec. 4
 MULTI_MARKET_N_RESAMPLES_RUN = 8  # executed value, reduced to fit the available compute time
 # (3 markets x 4 horizons x N resamples x 2 solvers x 5 states is the most
 # expensive experiment in the paper); run with --full to use the paper value
-MULTI_MARKET_PERCENTILES = (5, 95)  # reported percentile pair, experiment description
+MULTI_MARKET_PERCENTILES = (5, 95)  # reported percentile pair, paper Sec. 4
 
-# Markets tested, experiment description ("NASDAQ, FTSE, HS300"). Massive's
+# Markets tested, paper Sec. 4 ("NASDAQ, FTSE, HS300"). Massive's
 # reference-data endpoints (GET /v3/reference/exchanges) only cover US
 # exchanges, so FTSE and HS300 constituent pools are built from public index
 # membership (FTSE 100 / CSI 300) and loaded through the Dataloader's Yahoo
