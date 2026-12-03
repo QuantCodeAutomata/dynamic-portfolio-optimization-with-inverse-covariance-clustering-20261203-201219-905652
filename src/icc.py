@@ -193,6 +193,20 @@ def fit_icc(r: np.ndarray, gain_fn: str = "student_t", n_clusters: int = N_CLUST
     }
 
 
+def student_t_gain_from_precision(r: np.ndarray, mu: np.ndarray, precision: np.ndarray,
+                                   nu: float = STUDENT_T_NU) -> np.ndarray:
+    """Student-t log-likelihood gain G_{t,k}^{St}, Eq. 4, evaluated directly
+    from a (possibly sparse, e.g. TMFG-LoGo) precision matrix rather than a
+    sample covariance. Used by Experiment 4 (off-sample persistence), where
+    the Full/Sparse0/Sparse1 precision matrices are already estimated once
+    on the training set and must be applied, unchanged, to every test day.
+    """
+    n = r.shape[1]
+    sign, logdet = np.linalg.slogdet(precision)
+    d2 = mahalanobis_sq(r, mu, precision)
+    return 0.5 * logdet - (nu + n) / 2.0 * np.log(1.0 + d2 / nu)
+
+
 def identify_sparse_states(labels: np.ndarray, prevalence_window: int) -> tuple[int, int]:
     """Identify 'Sparse 0' as the cluster label most abundant among the last
     ``prevalence_window`` training days, and 'Sparse 1' as the other (only
