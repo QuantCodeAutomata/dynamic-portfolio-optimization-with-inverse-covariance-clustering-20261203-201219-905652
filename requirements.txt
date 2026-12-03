@@ -1,0 +1,11 @@
+numpy
+pandas
+scipy
+scikit-learn
+statsmodels
+matplotlib
+requests
+python-dotenv
+pytest
+fast-tmfg
+PyPortfolioOpt
